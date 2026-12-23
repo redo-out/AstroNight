@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 require __DIR__ . '/../config/database.php';
@@ -193,11 +192,14 @@ unset($_SESSION['flash']);
 			<p>Aucune seance pour le moment.</p>
 		<?php else: ?>
                   <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-			<?php foreach ($seances as $s): ?>
+                    <?php
+            $images = array("https://images.unsplash.com/photo-1533294455009-a77b7557d2d1?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "https://images.unsplash.com/photo-1504333638930-c8787321eee0?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "https://images.unsplash.com/photo-1761232007393-413514e712de?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "https://images.unsplash.com/photo-1653089116335-137ea51598a9?q=80&w=1064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"); ?>
+                <?php foreach ($seances as $s): ?>
+                <?php shuffle($images); ?>
                 <article class="group bg-[#120e20] border border-purple-500/20 rounded-2xl overflow-hidden hover:border-purple-400 hover:-translate-y-2 transition duration-300">
 
                     	<div class="relative h-52 overflow-hidden">
-                        	<img src="https://images.unsplash.com/photo-1533294455009-a77b7557d2d1?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D?w=800"
+                        	<img src= <?= $images[0] ?>
                             	alt="Music concert"
                             	class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
 
@@ -232,5 +234,313 @@ unset($_SESSION['flash']);
 		<?php endforeach; ?>
     </main>
 		<?php endif; ?>
+                <!-- RESERVATION -->
+        <section id="reservation" class="bg-gradient-to-b from-[#0d0919] to-[#100a1e] border-y border-purple-500/20">
+
+            <div class="max-w-7xl mx-auto px-6 py-24">
+
+                <div class="mb-12">
+                    <p class="text-purple-400 text-xs font-bold tracking-[4px]">02 — YOUR SELECTION</p>
+                    <h2 class="text-4xl font-black mt-3">Ma <span class="text-purple-400">réservation.</span></h2>
+                    <p class="text-gray-500 mt-3">Tout ce qu'il faut pour préparer votre soirée.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-8">
+
+                    <!-- SELECTED ITEMS -->
+                    <div class="lg:col-span-2 space-y-4">
+
+                        <div class="bg-[#151021] border border-purple-500/20 rounded-2xl p-5 flex flex-wrap items-center gap-5">
+
+                            <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=200"
+                                class="w-20 h-20 object-cover rounded-xl" alt="Music">
+
+                            <div class="flex-1 min-w-32">
+                                <h3 class="font-bold">Live Music Night</h3>
+                                <p class="text-gray-500 text-xs mt-2">80 DH / séance</p>
+                            </div>
+
+                            <div class="flex items-center gap-3 bg-[#0b0915] rounded-xl p-2">
+                                <button class="text-gray-400 px-2">−</button>
+                                <span class="font-bold">1</span>
+                                <button class="text-purple-400 px-2">+</button>
+                            </div>
+
+                            <strong>80 DH</strong>
+                            <button class="text-red-400">✕</button>
+                        </div>
+
+                        <div class="bg-[#151021] border border-purple-500/20 rounded-2xl p-5 flex flex-wrap items-center gap-5">
+
+                            <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=200"
+                                class="w-20 h-20 object-cover rounded-xl" alt="Dance">
+
+                            <div class="flex-1 min-w-32">
+                                <h3 class="font-bold">Dance Experience</h3>
+                                <p class="text-gray-500 text-xs mt-2">100 DH / séance</p>
+                            </div>
+
+                            <div class="flex items-center gap-3 bg-[#0b0915] rounded-xl p-2">
+                                <button class="text-gray-400 px-2">−</button>
+                                <span class="font-bold">2</span>
+                                <button class="text-purple-400 px-2">+</button>
+                            </div>
+
+                            <strong>200 DH</strong>
+                            <button class="text-red-400">✕</button>
+                        </div>
+
+                        <div class="border border-dashed border-purple-500/30 rounded-2xl p-6 text-center text-gray-500 text-sm">
+                            ✦ Continuez à explorer pour ajouter d'autres expériences.
+                            <br>
+                            <a href="#programme" class="text-purple-400 inline-block mt-3">Voir le programme →</a>
+                        </div>
+                    </div>
+
+                    <!-- TOTAL -->
+                    <aside class="bg-[#171027] border border-purple-500/30 rounded-2xl p-7 h-fit shadow-xl shadow-purple-950/20">
+
+                        <div class="flex justify-between items-center mb-8">
+                            <h3 class="text-xl font-bold">Résumé</h3>
+                            <span class="bg-purple-500/20 text-purple-300 text-xs px-3 py-2 rounded-full">3 articles</span>
+                        </div>
+
+                        <div class="space-y-5 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Séances sélectionnées</span>
+                                <strong>3</strong>
+                            </div>
+
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Sous-total</span>
+                                <strong>280 DH</strong>
+                            </div>
+
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Frais supplémentaires</span>
+                                <strong>0 DH</strong>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-purple-500/20 mt-7 pt-7 flex justify-between items-center">
+                            <span class="font-bold">Total</span>
+                            <span class="text-3xl font-black text-purple-400">280 DH</span>
+                        </div>
+
+                        <button class="w-full mt-8 bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 rounded-xl py-4 font-bold shadow-lg shadow-purple-600/20">
+                            ✓ Confirmer la réservation
+                        </button>
+
+                        <p class="text-center text-gray-500 text-xs mt-5">
+                            🔒 Votre sélection est conservée durant la navigation.
+                        </p>
+                    </aside>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ADMIN -->
+        <section id="admin" class="max-w-7xl mx-auto px-6 py-24">
+
+            <div class="flex flex-wrap justify-between items-end gap-5 mb-12">
+                <div>
+                    <p class="text-purple-400 text-xs font-bold tracking-[4px]">03 — CONTROL CENTER</p>
+                    <h2 class="text-4xl font-black mt-3">Espace <span class="text-purple-400">animateur.</span></h2>
+                    <p class="text-gray-500 mt-3">Gérez vos activités et gardez le programme à jour.</p>
+                </div>
+
+                <span class="text-green-400 text-xs bg-green-500/10 border border-green-500/20 px-4 py-2 rounded-full">
+                    ● Système opérationnel
+                </span>
+            </div>
+
+            <!-- STATS -->
+            <div class="grid sm:grid-cols-3 gap-5 mb-8">
+
+                <div class="bg-[#120e20] border border-purple-500/20 rounded-2xl p-7 hover:border-purple-400 transition">
+                    <span class="text-gray-500 text-sm">Types d'activité</span>
+                    <h3 class="text-4xl font-black text-purple-400 mt-4">05</h3>
+                    <p class="text-gray-600 text-xs mt-2">Activités disponibles</p>
+                </div>
+
+                <div class="bg-[#120e20] border border-purple-500/20 rounded-2xl p-7 hover:border-purple-400 transition">
+                    <span class="text-gray-500 text-sm">Tags</span>
+                    <h3 class="text-4xl font-black text-purple-400 mt-4">12</h3>
+                    <p class="text-gray-600 text-xs mt-2">Tags enregistrés</p>
+                </div>
+
+                <div class="bg-[#120e20] border border-purple-500/20 rounded-2xl p-7 hover:border-purple-400 transition">
+                    <span class="text-gray-500 text-sm">Séances</span>
+                    <h3 class="text-4xl font-black text-purple-400 mt-4">24</h3>
+                    <p class="text-gray-600 text-xs mt-2">Séances programmées</p>
+                </div>
+
+            </div>
+
+            <!-- MANAGEMENT -->
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+
+                <!-- ACTIVITIES -->
+                <div class="bg-[#120e20] border border-purple-500/20 rounded-2xl p-7">
+
+                    <div class="flex justify-between items-center mb-7">
+                        <h3 class="text-lg font-bold">Types d'activité</h3>
+                        <button class="bg-purple-600 hover:bg-purple-500 px-4 py-2 rounded-lg text-xs font-bold">
+                            + Ajouter
+                        </button>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center border-b border-white/5 py-4 text-sm">
+                            <span>♫ Musique</span>
+                            <span class="text-purple-400">✎　<span class="text-red-400">✕</span></span>
+                        </div>
+
+                        <div class="flex justify-between items-center border-b border-white/5 py-4 text-sm">
+                            <span>✧ Danse</span>
+                            <span class="text-purple-400">✎　<span class="text-red-400">✕</span></span>
+                        </div>
+
+                        <div class="flex justify-between items-center border-b border-white/5 py-4 text-sm">
+                            <span>♟ Jeux</span>
+                            <span class="text-purple-400">✎　<span class="text-red-400">✕</span></span>
+                        </div>
+
+                        <div class="flex justify-between items-center py-4 text-sm">
+                            <span>⚡ Sport</span>
+                            <span class="text-purple-400">✎　<span class="text-red-400">✕</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAG MANAGEMENT -->
+                <div class="bg-[#120e20] border border-purple-500/20 rounded-2xl p-7">
+
+                    <div class="flex justify-between items-center mb-7">
+                        <h3 class="text-lg font-bold">Gestion des tags</h3>
+                        <button class="bg-purple-600 hover:bg-purple-500 px-4 py-2 rounded-lg text-xs font-bold">
+                            + Ajouter
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3">
+                        <span class="bg-purple-500/10 border border-purple-500/20 text-purple-300 px-4 py-3 rounded-xl text-xs">Débutant</span>
+                        <span class="bg-purple-500/10 border border-purple-500/20 text-purple-300 px-4 py-3 rounded-xl text-xs">Avancé</span>
+                        <span class="bg-purple-500/10 border border-purple-500/20 text-purple-300 px-4 py-3 rounded-xl text-xs">18+</span>
+                        <span class="bg-purple-500/10 border border-purple-500/20 text-purple-300 px-4 py-3 rounded-xl text-xs">21+</span>
+                        <span class="bg-purple-500/10 border border-purple-500/20 text-purple-300 px-4 py-3 rounded-xl text-xs">Intermédiaire</span>
+                        <span class="bg-purple-500/10 border border-purple-500/20 text-purple-300 px-4 py-3 rounded-xl text-xs">Ambiance</span>
+                    </div>
+
+                    <p class="text-gray-600 text-xs mt-8">
+                        Les tags permettent de classifier les séances.
+                    </p>
+                </div>
+            </div>
+
+            <!-- SESSION TABLE -->
+            <div class="bg-[#120e20] border border-purple-500/20 rounded-2xl p-7">
+
+                <div class="flex flex-wrap justify-between items-center gap-4 mb-7">
+                    <div>
+                        <h3 class="text-lg font-bold">Gestion des séances</h3>
+                        <p class="text-gray-500 text-xs mt-2">Maintenez votre programme à jour.</p>
+                    </div>
+
+                    <button class="bg-purple-600 hover:bg-purple-500 px-5 py-3 rounded-xl text-xs font-bold">
+                        + Nouvelle séance
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left min-w-[650px]">
+                        <thead>
+                            <tr class="text-gray-500 text-xs border-b border-white/10">
+                                <th class="p-4">Séance</th>
+                                <th class="p-4">Activité</th>
+                                <th class="p-4">Horaire</th>
+                                <th class="p-4">Statut</th>
+                                <th class="p-4">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody class="text-sm">
+                            <tr class="border-b border-white/5">
+                                <td class="p-4 font-semibold">Live Music Night</td>
+                                <td class="p-4 text-gray-400">Musique</td>
+                                <td class="p-4 text-gray-400">20:00</td>
+                                <td class="p-4">
+                                    <span class="bg-green-500/10 text-green-400 px-3 py-2 rounded-full text-xs">Active</span>
+                                </td>
+                                <td class="p-4 text-purple-400">✎　<span class="text-red-400">✕</span></td>
+                            </tr>
+
+                            <tr class="border-b border-white/5">
+                                <td class="p-4 font-semibold">Dance Experience</td>
+                                <td class="p-4 text-gray-400">Danse</td>
+                                <td class="p-4 text-gray-400">21:00</td>
+                                <td class="p-4">
+                                    <span class="bg-green-500/10 text-green-400 px-3 py-2 rounded-full text-xs">Active</span>
+                                </td>
+                                <td class="p-4 text-purple-400">✎　<span class="text-red-400">✕</span></td>
+                            </tr>
+
+                            <tr>
+                                <td class="p-4 font-semibold">Game Zone</td>
+                                <td class="p-4 text-gray-400">Jeux</td>
+                                <td class="p-4 text-gray-400">19:30</td>
+                                <td class="p-4">
+                                    <span class="bg-yellow-500/10 text-yellow-400 px-3 py-2 rounded-full text-xs">En attente</span>
+                                </td>
+                                <td class="p-4 text-purple-400">✎　<span class="text-red-400">✕</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- VALIDATION -->
+            <div class="grid md:grid-cols-2 gap-5 mt-6">
+
+                <div class="bg-green-500/5 border border-green-500/20 rounded-2xl p-5 flex gap-4">
+                    <span class="text-green-400 text-2xl">✓</span>
+                    <div>
+                        <h4 class="text-green-400 font-bold text-sm">Opération réussie</h4>
+                        <p class="text-gray-500 text-xs mt-2">Les informations ont été enregistrées avec succès.</p>
+                    </div>
+                </div>
+
+                <div class="bg-red-500/5 border border-red-500/20 rounded-2xl p-5 flex gap-4">
+                    <span class="text-red-400 text-2xl">!</span>
+                    <div>
+                        <h4 class="text-red-400 font-bold text-sm">Erreur de validation</h4>
+                        <p class="text-gray-500 text-xs mt-2">Veuillez vérifier les informations saisies.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-purple-500/20 bg-[#0c0818]">
+        <div class="max-w-7xl mx-auto px-6 py-10 flex flex-wrap justify-between items-center gap-6">
+
+            <div>
+                <a href="#" class="text-2xl font-black">
+                    ✦ Night<span class="text-purple-400">Flow.</span>
+                </a>
+                <p class="text-gray-600 text-xs mt-2">Own the night. Create memories.</p>
+            </div>
+
+            <p class="text-gray-600 text-xs">© 2026 NightFlow. Tous droits réservés.</p>
+
+            <a href="#" class="text-purple-400 text-sm hover:text-purple-300">
+                Retour en haut ↑
+            </a>
+
+        </div>
+    </footer>
 </body>
 </html>
