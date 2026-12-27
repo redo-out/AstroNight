@@ -187,11 +187,11 @@ unset($_SESSION['flash']);
 		<?php if ($flash): ?>
 			<p class="message"><?= htmlspecialchars($flash) ?></p>
 		<?php endif; ?>
-		<a href="create.php">+ Ajouter une seance</a>
+		<a href="create.php" class="bg-purple-600 hover:bg-purple-500 shadow-xl shadow-purple-600/40 px-7 py-4 rounded-xl font-bold transition hover:-translate-y-1 flex ">+ Ajouter une seance</a>
 		<?php if (empty($seances)): ?>
 			<p>Aucune seance pour le moment.</p>
 		<?php else: ?>
-                  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                  <div class="grid max-w-7xl mx-auto px-6 py-24 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     <?php
             $images = array("https://images.unsplash.com/photo-1533294455009-a77b7557d2d1?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "https://images.unsplash.com/photo-1504333638930-c8787321eee0?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "https://images.unsplash.com/photo-1761232007393-413514e712de?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "https://images.unsplash.com/photo-1653089116335-137ea51598a9?q=80&w=1064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"); ?>
                 <?php foreach ($seances as $s): ?>
